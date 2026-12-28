@@ -1,4 +1,10 @@
-﻿# CheatDetector
+﻿<h1 align="center">VERSION FOR WINDOWS</h1>
+
+<p align="center"><strong>CheatDetector for Windows</strong> &nbsp;·&nbsp; <a href="https://github.com/AxolotOfficialYT/CheatDetector-Linux">Linux version →</a></p>
+
+---
+
+# CheatDetector
 
 By **Frisky** (Discord: `axolot_officialyt`).
 
@@ -17,7 +23,8 @@ No network access. No files are modified. Everything is written to
 ## Download
 
 - **Website:** <https://mcheat.frisky.com.pl/> — the latest build is published there
-- **Source:** <https://github.com/AxolotOfficialYT/CheatDetector>
+- **Source (Windows):** <https://github.com/AxolotOfficialYT/CheatDetector>
+- **Linux version:** <https://github.com/AxolotOfficialYT/CheatDetector-Linux>
 
 The site is self-hosted on my own hardware, so uptime is best-effort: it can be
 down, slow or unreachable, and there are no guarantees. If it's unavailable, use
