@@ -1,10 +1,10 @@
-# Contributing to CheaterEater
+# Contributing to CheatDetector
 
 Thanks for helping! This is a small, focused tool — please keep changes in that spirit.
 
 ## Ground rules
 
-- **Never add network access.** CheaterEater must never phone home, upload results,
+- **Never add network access.** CheatDetector must never phone home, upload results,
   or download anything. PRs that add network calls will be rejected.
 - **Read-only.** Don't modify anything outside `%TEMP%\mc-integrity-scanner\`.
 - Stay **Windows PowerShell 5.1 compatible** (no PowerShell 7-only syntax).
@@ -16,7 +16,7 @@ Thanks for helping! This is a small, focused tool — please keep changes in tha
 powershell.exe -ExecutionPolicy Bypass -File build\Build-Exe.ps1
 ```
 
-Crack open `dist\CheaterEater.exe` and run a scan (instance + live process)
+Crack open `dist\CheatDetector.exe` and run a scan (instance + live process)
 before opening a PR.
 
 ## Adding cheat signatures

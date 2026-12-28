@@ -13,20 +13,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Build CheaterEater.exe
+      - name: Build CheatDetector.exe
         shell: powershell
         run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File build\Build-Exe.ps1
 
       - name: SHA-256
         shell: powershell
         run: |
-          $hash = (Get-FileHash dist\CheaterEater.exe -Algorithm SHA256).Hash.ToLower()
+          $hash = (Get-FileHash dist\CheatDetector.exe -Algorithm SHA256).Hash.ToLower()
           Write-Host "SHA-256: $hash"
           "SHA256=$hash" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: CheaterEater
-          path: dist/CheaterEater.exe
+          name: CheatDetector
+          path: dist/CheatDetector.exe
           if-no-files-found: error

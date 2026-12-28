@@ -15,7 +15,7 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $root = Split-Path $PSScriptRoot -Parent
-if (-not $Output) { $Output = Join-Path $root 'dist\CheaterEater.exe' }
+if (-not $Output) { $Output = Join-Path $root 'dist\CheatDetector.exe' }
 
 $objDir = Join-Path $PSScriptRoot 'obj'
 if (-not (Test-Path $objDir)) { New-Item -ItemType Directory -Path $objDir -Force | Out-Null }
@@ -139,8 +139,8 @@ using System.Threading;
 using System.Management.Automation;
 using System.Management.Automation.Runspaces;
 
-[assembly: AssemblyTitle("CheaterEater")]
-[assembly: AssemblyProduct("CheaterEater")]
+[assembly: AssemblyTitle("CheatDetector")]
+[assembly: AssemblyProduct("CheatDetector")]
 [assembly: AssemblyDescription("Local Minecraft artefact, process and memory review")]
 [assembly: AssemblyVersion("1.0.0.0")]
 [assembly: AssemblyFileVersion("1.0.0.0")]
@@ -179,7 +179,7 @@ foreach ($e in $entries) {
         {
             root = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "CheaterEater");
+                "CheatDetector");
             string dir = Path.Combine(root, AppVersion);
             string mainScript = Path.Combine(dir, "MCCheatScan.ps1");
 
@@ -221,7 +221,7 @@ foreach ($e in $entries) {
                 }
             }
 
-            Environment.SetEnvironmentVariable("CHEATEREATER_DIR", dir);
+            Environment.SetEnvironmentVariable("CHEATDETECTOR_DIR", dir);
             try { Environment.CurrentDirectory = dir; } catch { }
 
             RunInProcess(mainScript, selfTest, root);
@@ -230,7 +230,7 @@ foreach ($e in $entries) {
         catch (Exception ex)
         {
             try { if (root != null) WriteLog(root, ex.ToString()); } catch { }
-            MessageBoxW(IntPtr.Zero, ex.ToString(), "CheaterEater", 0x00000010u);
+            MessageBoxW(IntPtr.Zero, ex.ToString(), "CheatDetector", 0x00000010u);
             return 1;
         }
     }
@@ -243,7 +243,7 @@ foreach ($e in $entries) {
     {
         // Run the script as an in-memory scriptblock: no child process, no
         // execution-policy switch, and $PSScriptRoot-independent (the launcher
-        // exports CHEATEREATER_DIR for path resolution).
+        // exports CHEATDETECTOR_DIR for path resolution).
         string scriptText = File.ReadAllText(mainScript);
 
         using (Runspace runspace = RunspaceFactory.CreateRunspace())

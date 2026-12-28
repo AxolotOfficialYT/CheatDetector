@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-CheaterEater reads sensitive local data and runs with whatever rights the user
+CheatDetector reads sensitive local data and runs with whatever rights the user
 grants it (administrator for deleted-file recovery). If you find a security
 problem **in the scanner itself** — e.g. a way to make it read/write files it
 shouldn't, escape the temp directory, or execute untrusted input — please
@@ -28,5 +28,5 @@ Out of scope:
 
 - No network access of any kind.
 - Reads game directories, process memory, and disk metadata.
-- Writes only to `%LOCALAPPDATA%\CheaterEater\` (extracted scripts) and
+- Writes only to `%LOCALAPPDATA%\CheatDetector\` (extracted scripts) and
   `%TEMP%\mc-integrity-scanner\<timestamp>\` (scan findings/logs).

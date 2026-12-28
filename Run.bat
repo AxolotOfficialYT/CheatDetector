@@ -1,7 +1,7 @@
 ﻿@echo off
 setlocal
 cd /d "%~dp0"
-echo Starting CheaterEater...
+echo Starting CheatDetector...
 powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File "%~dp0MCCheatScan.ps1"
 if errorlevel 1 (
   echo.

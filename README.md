@@ -1,4 +1,4 @@
-﻿# CheaterEater
+﻿# CheatDetector
 
 By **Frisky** (Discord: `axolot_officialyt`).
 
@@ -17,7 +17,7 @@ No network access. No files are modified. Everything is written to
 ## Download
 
 - **Website:** <https://mcheat.frisky.com.pl/> — the latest build is published there
-- **Source:** <https://github.com/AxolotOfficialYT/CheaterEater>
+- **Source:** <https://github.com/AxolotOfficialYT/CheatDetector>
 
 The site is self-hosted on my own hardware, so uptime is best-effort: it can be
 down, slow or unreachable, and there are no guarantees. If it's unavailable, use
@@ -43,7 +43,7 @@ compiler (both ship with Windows).
 powershell.exe -ExecutionPolicy Bypass -File build\Build-Exe.ps1
 ```
 
-This produces `dist\CheaterEater.exe` — a single-file launcher that unpacks the
+This produces `dist\CheatDetector.exe` — a single-file launcher that unpacks the
 scripts once and then **hosts the Windows PowerShell engine in-process** (no
 child `powershell.exe`, no runtime `-ExecutionPolicy` switch, no hidden window).
 

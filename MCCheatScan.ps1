@@ -3,7 +3,7 @@
     Minecraft Integrity Scanner - WPF front end.
 
     Run with:  powershell -STA -File MCCheatScan.ps1
-    or just double-click Run.bat / launch CheaterEater.exe
+    or just double-click Run.bat / launch CheatDetector.exe
 #>
 [CmdletBinding()]
 param(
@@ -11,11 +11,11 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$script:Root = if ($PSScriptRoot) { $PSScriptRoot } elseif ($env:CHEATEREATER_DIR) { $env:CHEATEREATER_DIR } else { (Get-Location).Path }
+$script:Root = if ($PSScriptRoot) { $PSScriptRoot } elseif ($env:CHEATDETECTOR_DIR) { $env:CHEATDETECTOR_DIR } else { (Get-Location).Path }
 
 # ---------------------------------------------------------------- STA guard
 if ([System.Threading.Thread]::CurrentThread.GetApartmentState() -ne 'STA') {
-    Write-Error 'MCCheatScan.ps1 must run in an STA thread. Launch CheaterEater.exe or use Run.bat.'
+    Write-Error 'MCCheatScan.ps1 must run in an STA thread. Launch CheatDetector.exe or use Run.bat.'
     return
 }
 
