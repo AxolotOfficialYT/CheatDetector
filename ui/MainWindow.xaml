@@ -172,13 +172,17 @@
                     <StackPanel VerticalAlignment="Center">
                         <TextBlock Text="CheatDetector" FontSize="15" FontWeight="SemiBold"
                                    Foreground="{StaticResource Text}"/>
-                        <TextBlock Text="Local artefact, process and memory review" FontSize="11"
+                        <TextBlock x:Name="SubtitleText" Text="Local artefact, process and memory review" FontSize="11"
                                    Foreground="{StaticResource Muted}"/>
-                        <TextBlock Text="by Frisky (Discord: axolot_officialyt) &amp; Opencode"
+                        <TextBlock x:Name="AuthorText" Text="by Frisky (Discord: axolotl_officialyt) &amp; Opencode"
                                    FontSize="10" Foreground="#98A2B3"/>
                     </StackPanel>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <ComboBox x:Name="LangBox" Width="86" Margin="0,0,8,0">
+                        <ComboBoxItem Content="English" IsSelected="True"/>
+                        <ComboBoxItem Content="Polski"/>
+                    </ComboBox>
                     <Border x:Name="AdminBadge" CornerRadius="3" Background="#FFF4E5"
                             BorderBrush="#F2C88B" BorderThickness="1" Padding="8,3" Margin="0,0,8,0">
                         <TextBlock x:Name="AdminText" Text="Checking elevation..." FontSize="11" Foreground="#8A5A00"/>
@@ -195,15 +199,15 @@
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel>
 
-                    <TextBlock Text="TARGET" Style="{StaticResource Section}"/>
+                    <TextBlock x:Name="SecTarget" Text="TARGET" Style="{StaticResource Section}"/>
 
-                    <TextBlock Text="Launcher" Style="{StaticResource FieldLabel}"/>
+                    <TextBlock x:Name="LblLauncher" Text="Launcher" Style="{StaticResource FieldLabel}"/>
                     <ComboBox x:Name="LauncherBox"/>
 
-                    <TextBlock Text="Instance / version" Style="{StaticResource FieldLabel}"/>
+                    <TextBlock x:Name="LblInstance" Text="Instance / version" Style="{StaticResource FieldLabel}"/>
                     <ComboBox x:Name="InstanceBox" IsEditable="True"/>
 
-                    <TextBlock Text="Game directory" Style="{StaticResource FieldLabel}"/>
+                    <TextBlock x:Name="LblGameDir" Text="Game directory" Style="{StaticResource FieldLabel}"/>
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
@@ -214,7 +218,7 @@
                                 Margin="6,0,0,0" Style="{StaticResource GhostBtn}"/>
                     </Grid>
 
-                    <TextBlock Text="Running process" Style="{StaticResource FieldLabel}"/>
+                    <TextBlock x:Name="LblProcess" Text="Running process" Style="{StaticResource FieldLabel}"/>
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
@@ -225,7 +229,7 @@
                                 Margin="6,0,0,0" Style="{StaticResource GhostBtn}"/>
                     </Grid>
 
-                    <TextBlock Text="CHECKS" Style="{StaticResource Section}"/>
+                    <TextBlock x:Name="SecChecks" Text="CHECKS" Style="{StaticResource Section}"/>
 
                     <CheckBox x:Name="ChkInstance" Content="Game directory, logs, mods, version JSON" IsChecked="True"/>
                     <CheckBox x:Name="ChkProcess" Content="Process command line and loaded modules" IsChecked="True"/>
@@ -247,7 +251,7 @@
                                 Style="{StaticResource GhostBtn}" IsEnabled="False"/>
                     </Grid>
 
-                    <TextBlock Text="Everything runs locally. Findings are advisory - review before acting."
+                    <TextBlock x:Name="FooterNote" Text="Everything runs locally. Findings are advisory - review before acting."
                                FontSize="11" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,12,0,0"/>
 
                 </StackPanel>
@@ -270,7 +274,7 @@
 
                 <Border x:Name="RiskBadge" CornerRadius="4" Background="#F2F4F7" Padding="10,5">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="RISK" FontSize="10" FontWeight="SemiBold" Foreground="#667085"
+                        <TextBlock x:Name="RiskTitle" Text="RISK" FontSize="10" FontWeight="SemiBold" Foreground="#667085"
                                    VerticalAlignment="Center" Margin="0,0,6,0"/>
                         <TextBlock x:Name="RiskText" Text="-" FontSize="13" FontWeight="SemiBold"
                                    Foreground="#101828" VerticalAlignment="Center"/>
@@ -282,17 +286,17 @@
                            Text="No scan yet"/>
 
                 <ComboBox x:Name="FilterBox" Grid.Column="2" Width="180">
-                    <ComboBoxItem Content="All severities" IsSelected="True"/>
-                    <ComboBoxItem Content="Medium and worse"/>
-                    <ComboBoxItem Content="High and worse"/>
-                    <ComboBoxItem Content="Critical only"/>
-                    <ComboBoxItem Content="Info only"/>
+                    <ComboBoxItem x:Name="FilterItem0" Content="All severities" IsSelected="True"/>
+                    <ComboBoxItem x:Name="FilterItem1" Content="Medium and worse"/>
+                    <ComboBoxItem x:Name="FilterItem2" Content="High and worse"/>
+                    <ComboBoxItem x:Name="FilterItem3" Content="Critical only"/>
+                    <ComboBoxItem x:Name="FilterItem4" Content="Info only"/>
                 </ComboBox>
             </Grid>
 
             <Border Grid.Row="1" Background="White" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="4">
                 <TabControl x:Name="Tabs" BorderThickness="0" Padding="0" Background="White">
-                    <TabItem Header="Findings">
+                    <TabItem x:Name="TabFindings" Header="Findings">
                         <DataGrid x:Name="FindingsGrid">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="SEV" Binding="{Binding Severity}" Width="82"/>
@@ -304,7 +308,7 @@
                             </DataGrid.Columns>
                         </DataGrid>
                     </TabItem>
-                    <TabItem Header="Activity">
+                    <TabItem x:Name="TabActivity" Header="Activity">
                         <TextBox x:Name="ActivityBox" IsReadOnly="True" BorderThickness="0"
                                  FontFamily="Consolas, Cascadia Mono" FontSize="11.5"
                                  VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"

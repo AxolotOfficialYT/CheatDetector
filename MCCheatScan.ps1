@@ -46,6 +46,136 @@ $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
 $principal = New-Object Security.Principal.WindowsPrincipal($identity)
 $script:IsAdmin = $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 $global:McState.Admin = $script:IsAdmin
+# ---------------------------------------------------------------- i18n
+$script:Lang = 'en'
+$script:Strings = @{
+    en = @{
+        subtitle = 'Local artefact, process and memory review'
+        author = 'by Frisky (Discord: axolotl_officialyt) & Opencode'
+        admin_elevated = 'Elevated - NTFS enabled'
+        admin_limited = 'Not elevated - NTFS off'
+        export_csv = 'Export CSV'
+        results_folder = 'Results folder'
+        sec_target = 'TARGET'
+        lbl_launcher = 'Launcher'
+        lbl_instance = 'Instance / version'
+        lbl_gamedir = 'Game directory'
+        lbl_process = 'Running process'
+        refresh = 'Refresh'
+        sec_checks = 'CHECKS'
+        chk_instance = 'Game directory, logs, mods, version JSON'
+        chk_process = 'Process command line and loaded modules'
+        chk_memory = 'Memory signature scan'
+        chk_deep = 'Deep memory strings (slow, noisy)'
+        chk_histogram = 'Class histogram (slow)'
+        chk_ntfs = 'Deleted-file recovery (NTFS, admin)'
+        chk_full_mft = 'Full $MFT scan (slow)'
+        chk_prefetch = 'Prefetch execution history'
+        chk_loose = 'Downloads, Temp, Desktop, archives'
+        scan = 'Scan'
+        cancel = 'Cancel'
+        footer_note = 'Everything runs locally. Findings are advisory - review before acting.'
+        risk_title = 'RISK'
+        filter = @('All severities', 'Medium and worse', 'High and worse', 'Critical only', 'Info only')
+        tab_findings = 'Findings'
+        tab_activity = 'Activity'
+        cols = @('SEV', 'W', 'CATEGORY', 'FINDING', 'EVIDENCE', 'SOURCE')
+        sev = @{ Critical = 'Critical'; High = 'High'; Medium = 'Medium'; Info = 'Info' }
+        cat = @{}
+        risk = @{ Critical = 'Critical'; High = 'High'; Medium = 'Medium'; Clean = 'Clean'; Unknown = 'Unknown'; Running = 'scanning' }
+        launcher_custom = 'Custom folder...'
+        dialog_pick_title = 'Select the Minecraft game directory - the folder that contains logs\ and mods\'
+        dialog_nothing_title = 'Nothing to scan'
+        dialog_nothing_text = 'Pick a game directory or a running Minecraft process first.'
+        export_title = 'Export'
+        export_empty = 'Nothing to export yet.'
+        export_failed = 'Export failed'
+        count_none = 'Ready - no scan yet'
+        count_scanning = 'Scanning...'
+        count_summary = '{0} findings - {1} critical - {2} high - {3} medium - {4}s'
+        count_plain = '{0} finding(s)'
+        status_ready_elevated = 'Ready (elevated)'
+        status_ready_limited = 'Ready (limited - run as administrator for NTFS recovery)'
+        status_custom = 'Custom game directory: {0}'
+        status_custom_hint = 'Custom: press Browse to pick the folder that contains logs\ and mods\'
+        status_game_dir = 'Game directory: {0}'
+        status_procs = 'Found {0} java process(es)'
+        status_target = 'Targeting PID {0}'
+        status_failed = 'Scan job failed - see Activity tab'
+        status_starting = 'Starting scan...'
+        status_start_error = 'Could not start job: {0}'
+        status_cancelled = 'Scan cancelled'
+        status_complete = 'Scan complete'
+    }
+    pl = @{
+        subtitle = 'Lokalny przegląd plików, procesów i pamięci'
+        author = 'od Frisky (Discord: axolotl_officialyt) & Opencode'
+        admin_elevated = 'Administrator - NTFS włączony'
+        admin_limited = 'Brak administratora - NTFS wyłączony'
+        export_csv = 'Eksportuj CSV'
+        results_folder = 'Folder wyników'
+        sec_target = 'CEL'
+        lbl_launcher = 'Launcher'
+        lbl_instance = 'Instancja / wersja'
+        lbl_gamedir = 'Katalog gry'
+        lbl_process = 'Działający proces'
+        refresh = 'Odśwież'
+        sec_checks = 'SPRAWDZANIE'
+        chk_instance = 'Katalog gry, logi, mody, JSON wersji'
+        chk_process = 'Linia poleceń procesu i moduły'
+        chk_memory = 'Skanowanie pamięci (sygnatury)'
+        chk_deep = 'Głębokie skanowanie pamięci (wolne)'
+        chk_histogram = 'Histogram klas (wolny)'
+        chk_ntfs = 'Odzyskiwanie usuniętych plików (NTFS)'
+        chk_full_mft = 'Pełny skan $MFT (wolny)'
+        chk_prefetch = 'Historia wykonywania z Prefetch'
+        chk_loose = 'Pobrane, Temp, Pulpit, archiwa'
+        scan = 'Skanuj'
+        cancel = 'Anuluj'
+        footer_note = 'Wszystko działa lokalnie. Ustalenia mają charakter pomocniczy - zweryfikuj je przed podjęciem działań.'
+        risk_title = 'RYZYKO'
+        filter = @('Wszystkie poziomy', 'Średnie i wyższe', 'Wysokie i wyższe', 'Tylko krytyczne', 'Tylko informacyjne')
+        tab_findings = 'Ustalenia'
+        tab_activity = 'Aktywność'
+        cols = @('POZIOM', 'WAGA', 'KATEGORIA', 'USTALENIE', 'DOWÓD', 'ŹRÓDŁO')
+        sev = @{ Critical = 'Krytyczny'; High = 'Wysoki'; Medium = 'Średni'; Info = 'Informacja' }
+        cat = @{
+            Mod = 'Mod'; Agent = 'Agent'; Injection = 'Wstrzyknięcie'; Memory = 'Pamięć'
+            Config = 'Konfiguracja'; ResourcePack = 'Paczka zasobów'; Log = 'Dziennik'; Crash = 'Awaria'
+            Module = 'Moduł'; Info = 'Info'; DeletedFile = 'Usunięty plik'; Execution = 'Historia'
+            File = 'Plik'; Archive = 'Archiwum'; Process = 'Proces'; Executable = 'Plik wykonywalny'
+        }
+        risk = @{ Critical = 'Krytyczne'; High = 'Wysokie'; Medium = 'Średnie'; Clean = 'Czyste'; Unknown = 'Nieznane'; Running = 'skanowanie' }
+        launcher_custom = 'Własny folder...'
+        dialog_pick_title = 'Wybierz katalog gry w Minecraft - folder zawierający logs\ i mods\'
+        dialog_nothing_title = 'Brak celu skanowania'
+        dialog_nothing_text = 'Najpierw wybierz katalog gry lub działający proces Minecraft.'
+        export_title = 'Eksport'
+        export_empty = 'Nie ma jeszcze czego wyeksportować.'
+        export_failed = 'Eksport nie powiódł się'
+        count_none = 'Gotowe - brak skanowania'
+        count_scanning = 'Skanowanie...'
+        count_summary = 'Ustalenia: {0} (krytyczne: {1}, wysokie: {2}, średnie: {3}) - {4}s'
+        count_plain = 'Liczba ustaleń: {0}'
+        status_ready_elevated = 'Gotowe (administrator)'
+        status_ready_limited = 'Gotowe (ograniczone - uruchom jako administrator, aby odzyskiwać pliki NTFS)'
+        status_custom = 'Niestandardowy katalog gry: {0}'
+        status_custom_hint = 'Niestandardowy: kliknij ..., aby wybrać folder zawierający logs\ i mods\'
+        status_game_dir = 'Katalog gry: {0}'
+        status_procs = 'Znalezione procesy Java: {0}'
+        status_target = 'Wybrany proces PID: {0}'
+        status_failed = 'Zadanie skanowania nie powiodło się - zobacz zakładkę Aktywność'
+        status_starting = 'Uruchamianie skanowania...'
+        status_start_error = 'Nie udało się uruchomić zadania: {0}'
+        status_cancelled = 'Skanowanie anulowane'
+        status_complete = 'Skanowanie zakończone'
+    }
+}
+
+$script:RiskState = @{ Risk = 'None'; Score = 0 }
+$script:CountState = @{ Type = 'none'; Summary = $null; N = 0 }
+$script:StatusState = @{ Type = 'ready'; Value = '' }
+
 
 function Brush([string]$hex) {
     $c = [Windows.Media.Color]::FromRgb(
@@ -58,6 +188,135 @@ function Brush([string]$hex) {
 $script:BrushCritical = Brush '#FBEAE7'
 $script:BrushHigh     = Brush '#FDF4E3'
 $script:BrushMedium   = Brush '#F8F6EC'
+
+function Get-T([string]$Key) {
+    return $script:Strings[$script:Lang][$Key]
+}
+
+function Get-DisplaySev([string]$sev) {
+    $m = $script:Strings[$script:Lang]['sev']
+    if ($sev -and $m.ContainsKey($sev)) { return $m[$sev] }
+    return $sev
+}
+
+function Get-DisplayCat([string]$cat) {
+    if ($script:Lang -eq 'en' -or -not $cat) { return $cat }
+    $m = $script:Strings['pl']['cat']
+    if ($m.ContainsKey($cat)) { return $m[$cat] }
+    return $cat
+}
+
+function Get-DisplayRisk([string]$risk) {
+    $m = $script:Strings[$script:Lang]['risk']
+    if ($risk -and $m.ContainsKey($risk)) { return $m[$risk] }
+    return $risk
+}
+
+function Update-AdminBadge {
+    $t = $script:Strings[$script:Lang]
+    if ($script:IsAdmin) {
+        $AdminText.Text = $t['admin_elevated']
+        $AdminBadge.Background = Brush '#EAF4EC'
+        $AdminBadge.BorderBrush = Brush '#BFDCC6'
+        $AdminText.Foreground = Brush '#24603A'
+    } else {
+        $AdminText.Text = $t['admin_limited']
+        $AdminBadge.Background = Brush '#FFF4E5'
+        $AdminBadge.BorderBrush = Brush '#F2C88B'
+        $AdminText.Foreground = Brush '#8A5A00'
+    }
+}
+
+function Update-RiskDisplay {
+    $risk = [string]$script:RiskState.Risk
+    $score = [int]$script:RiskState.Score
+    $bg = '#F2F4F7'; $fg = '#101828'
+    switch ($risk) {
+        'Critical' { $bg = '#FBEAE7'; $fg = '#9B2C1F' }
+        'High'     { $bg = '#FDF4E3'; $fg = '#8A4B08' }
+        'Medium'   { $bg = '#F4F1DE'; $fg = '#6B5B1E' }
+        'Clean'    { $bg = '#EAF4EC'; $fg = '#24603A' }
+    }
+    $RiskBadge.Background = Brush $bg
+    $RiskText.Foreground = Brush $fg
+    if ($risk -eq 'None') {
+        $RiskText.Text = '-'
+    } elseif ($risk -eq 'Running') {
+        $RiskText.Text = Get-DisplayRisk $risk
+    } else {
+        $RiskText.Text = "{0} ({1})" -f (Get-DisplayRisk $risk), $score
+    }
+}
+
+function Update-CountText {
+    $t = $script:Strings[$script:Lang]
+    $c = $script:CountState
+    switch ([string]$c.Type) {
+        'none'     { $CountText.Text = $t['count_none'] }
+        'scanning' { $CountText.Text = $t['count_scanning'] }
+        'summary'  {
+            $s = $c.Summary
+            $CountText.Text = ($t['count_summary'] -f [int]$s.Total, [int]$s.Critical, [int]$s.High, [int]$s.Medium, [int]$s.Seconds)
+        }
+        'plain'    { $CountText.Text = ($t['count_plain'] -f [int]$c.N) }
+    }
+}
+
+function Update-StatusText {
+    $t = $script:Strings[$script:Lang]
+    $st = $script:StatusState
+    switch ([string]$st.Type) {
+        'ready' {
+            if ($script:IsAdmin) { $StatusText.Text = $t['status_ready_elevated'] }
+            else { $StatusText.Text = $t['status_ready_limited'] }
+        }
+        'custom'        { $StatusText.Text = ($t['status_custom'] -f $st.Value) }
+        'custom_hint'   { $StatusText.Text = $t['status_custom_hint'] }
+        'game_dir'      { $StatusText.Text = ($t['status_game_dir'] -f $st.Value) }
+        'procs'         { $StatusText.Text = ($t['status_procs'] -f $st.Value) }
+        'target'        { $StatusText.Text = ($t['status_target'] -f $st.Value) }
+        'failed'        { $StatusText.Text = $t['status_failed'] }
+        'starting'      { $StatusText.Text = $t['status_starting'] }
+        'start_error'   { $StatusText.Text = ($t['status_start_error'] -f $st.Value) }
+        'cancelled'     { $StatusText.Text = $t['status_cancelled'] }
+        'complete'      { $StatusText.Text = $t['status_complete'] }
+        'raw'           { $StatusText.Text = [string]$st.Value }
+    }
+}
+
+function Set-Risk {
+    param([string]$risk, [int]$score)
+    $script:RiskState = @{ Risk = $risk; Score = $score }
+    Update-RiskDisplay
+}
+
+function Set-Count {
+    param([string]$Type, $Summary = $null, [int]$N = 0)
+    $script:CountState = @{ Type = $Type; Summary = $Summary; N = $N }
+    Update-CountText
+}
+
+function Set-Status {
+    param([string]$Type, [string]$Value = '')
+    $script:StatusState = @{ Type = $Type; Value = $Value }
+    Update-StatusText
+}
+
+function New-DisplayRow {
+    param($f)
+    return [pscustomobject]@{
+        Time        = $f.Time
+        Severity    = Get-DisplaySev ([string]$f.Severity)
+        SeverityKey = [string]$f.Severity
+        Weight      = $f.Weight
+        Category    = Get-DisplayCat ([string]$f.Category)
+        Title       = $f.Title
+        Evidence    = $f.Evidence
+        Path        = $f.Path
+        Source      = $f.Source
+    }
+}
+
 
 # ---------------------------------------------------------------- window
 $xamlPath = Join-Path $script:Root 'ui\MainWindow.xaml'
@@ -100,15 +359,28 @@ $StatusText    = Get-Ctl 'StatusText'
 $BusyBar       = Get-Ctl 'BusyBar'
 $AdminBadge    = Get-Ctl 'AdminBadge'
 $AdminText     = Get-Ctl 'AdminText'
+$LangBox       = Get-Ctl 'LangBox'
+$SubtitleText  = Get-Ctl 'SubtitleText'
+$AuthorText    = Get-Ctl 'AuthorText'
+$SecTarget     = Get-Ctl 'SecTarget'
+$LblLauncher   = Get-Ctl 'LblLauncher'
+$LblInstance   = Get-Ctl 'LblInstance'
+$LblGameDir    = Get-Ctl 'LblGameDir'
+$LblProcess    = Get-Ctl 'LblProcess'
+$SecChecks     = Get-Ctl 'SecChecks'
+$FooterNote    = Get-Ctl 'FooterNote'
+$RiskTitle     = Get-Ctl 'RiskTitle'
+$FilterItem0   = Get-Ctl 'FilterItem0'
+$FilterItem1   = Get-Ctl 'FilterItem1'
+$FilterItem2   = Get-Ctl 'FilterItem2'
+$FilterItem3   = Get-Ctl 'FilterItem3'
+$FilterItem4   = Get-Ctl 'FilterItem4'
+$TabFindings   = Get-Ctl 'TabFindings'
+$TabActivity   = Get-Ctl 'TabActivity'
 
 # ---------------------------------------------------------------- chrome
-if ($script:IsAdmin) {
-    $AdminText.Text = 'Elevated - NTFS enabled'
-    $AdminBadge.Background = Brush '#EAF4EC'
-    $AdminBadge.BorderBrush = Brush '#BFDCC6'
-    $AdminText.Foreground = Brush '#24603A'
-} else {
-    $AdminText.Text = 'Not elevated - NTFS off'
+Update-AdminBadge
+if (-not $script:IsAdmin) {
     $ChkNtfs.IsChecked = $false
     $ChkNtfs.IsEnabled = $false
     $ChkFullMft.IsEnabled = $false
@@ -119,10 +391,11 @@ $FindingsGrid.add_LoadingRow({
     $item = $e.Row.Item
     if (-not $item) { return }
     try {
-        switch ([string]$item.Severity) {
+        switch ([string]$item.SeverityKey) {
             'Critical' { $e.Row.Background = $script:BrushCritical }
             'High'     { $e.Row.Background = $script:BrushHigh }
             'Medium'   { $e.Row.Background = $script:BrushMedium }
+            'Low'      { $e.Row.Background = [Windows.Media.Brushes]::White }
             default    { $e.Row.Background = [Windows.Media.Brushes]::White }
         }
         if ($item.Path) { $e.Row.ToolTip = [string]$item.Path }
@@ -141,7 +414,7 @@ $ProcessBox.DisplayMemberPath = 'Title'
 function Select-McFolder {
     param([string]$Initial)
     $dlg = New-Object System.Windows.Forms.FolderBrowserDialog
-    $dlg.Description = 'Select the Minecraft game directory - the folder that contains logs\ and mods\'
+    $dlg.Description = Get-T 'dialog_pick_title'
     $dlg.ShowNewFolderButton = $false
     if ($Initial -and (Test-Path -LiteralPath $Initial)) { $dlg.SelectedPath = $Initial }
     if ($dlg.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) { return $dlg.SelectedPath }
@@ -192,10 +465,10 @@ $LauncherBox.add_SelectionChanged({
             if ($folder) {
                 $script:CustomPath = $folder
                 Update-Instances
-                $StatusText.Text = "Custom game directory: $folder"
+                Set-Status -Type 'custom' -Value $folder
             } elseif ($script:CustomPath) {
                 Update-Instances
-                $StatusText.Text = "Custom game directory: $($script:CustomPath)"
+                Set-Status -Type 'custom' -Value $script:CustomPath
             } else {
                 $InstanceBox.Items.Clear()
                 $PathBox.Text = ''
@@ -205,7 +478,7 @@ $LauncherBox.add_SelectionChanged({
                         if ($LauncherBox.Items[$i].Id -eq $prev) { $LauncherBox.SelectedIndex = $i; break }
                     }
                 }
-                $StatusText.Text = 'Custom: press Browse to pick the folder that contains logs\ and mods\'
+                Set-Status -Type 'custom_hint'
             }
         }) | Out-Null
         return
@@ -246,13 +519,13 @@ $BrowseBtn.add_Click({
         $script:CustomPath = $folder
         $PathBox.Text = $folder
         if ($LauncherBox.SelectedItem -and $LauncherBox.SelectedItem.Id -eq 'custom') { Update-Instances }
-        $StatusText.Text = "Game directory: $folder"
+        Set-Status -Type 'game_dir' -Value $folder
     }
 })
 
 $RefreshProc.add_Click({
     Update-Processes
-    $StatusText.Text = "Found $($ProcessBox.Items.Count) java process(es)"
+    Set-Status -Type 'procs' -Value ([string]$ProcessBox.Items.Count)
 })
 
 $ProcessBox.add_SelectionChanged({
@@ -260,7 +533,7 @@ $ProcessBox.add_SelectionChanged({
     $p = $ProcessBox.SelectedItem
     if ($p -and $p.GameDir) {
         if (Test-Path -LiteralPath $p.GameDir) { $PathBox.Text = $p.GameDir }
-        $StatusText.Text = "Targeting PID $($p.Pid)"
+        Set-Status -Type 'target' -Value ([string]$p.Pid)
     }
 })
 
@@ -271,7 +544,7 @@ $OpenFolderBtn.add_Click({
 
 $ExportBtn.add_Click({
     if ($script:Findings.Count -eq 0) {
-        [System.Windows.MessageBox]::Show('Nothing to export yet.', 'Export', 'OK', 'Information') | Out-Null
+        [System.Windows.MessageBox]::Show((Get-T 'export_empty'), (Get-T 'export_title'), 'OK', 'Information') | Out-Null
         return
     }
     try {
@@ -281,7 +554,7 @@ $ExportBtn.add_Click({
             Export-Csv -LiteralPath $out -NoTypeInformation -Encoding UTF8
         Start-Process notepad.exe $out
     } catch {
-        [System.Windows.MessageBox]::Show($_.Exception.Message, 'Export failed', 'OK', 'Warning') | Out-Null
+        [System.Windows.MessageBox]::Show($_.Exception.Message, (Get-T 'export_failed'), 'OK', 'Warning') | Out-Null
     }
 })
 
@@ -305,7 +578,7 @@ function Rebuild-Grid {
     $FindingsGrid.Items.Clear()
     $sorted = $script:Findings | Sort-Object -Property @{ Expression = { [int]$_.Weight }; Descending = $true }
     foreach ($f in $sorted) {
-        if (Test-FilterPass $f) { [void]$FindingsGrid.Items.Add($f) }
+        if (Test-FilterPass $f) { [void]$FindingsGrid.Items.Add((New-DisplayRow $f)) }
     }
 }
 
@@ -313,26 +586,13 @@ function Add-UiFinding {
     param($f)
     [void]$script:Findings.Add($f)
     if (Test-FilterPass $f) {
-        [void]$FindingsGrid.Items.Add($f)
-        $FindingsGrid.ScrollIntoView($f)
+        $row = New-DisplayRow $f
+        [void]$FindingsGrid.Items.Add($row)
+        $FindingsGrid.ScrollIntoView($row)
     }
 }
 
 $FilterBox.add_SelectionChanged({ Rebuild-Grid })
-
-function Set-Risk {
-    param([string]$risk, [int]$score)
-    $bg = '#F2F4F7'; $fg = '#101828'
-    switch ($risk) {
-        'Critical' { $bg = '#FBEAE7'; $fg = '#9B2C1F' }
-        'High'     { $bg = '#FDF4E3'; $fg = '#8A4B08' }
-        'Medium'   { $bg = '#F4F1DE'; $fg = '#6B5B1E' }
-        'Clean'    { $bg = '#EAF4EC'; $fg = '#24603A' }
-    }
-    $RiskBadge.Background = Brush $bg
-    $RiskText.Foreground = Brush $fg
-    $RiskText.Text = "$risk ($score)"
-}
 
 # ---------------------------------------------------------------- bus I/O
 function Read-NewLog {
@@ -349,7 +609,7 @@ function Read-NewLog {
     $ActivityBox.ScrollToEnd()
     if ($new.Count -gt 0) {
         $last = $new[$new.Count - 1]
-        if ($last) { $StatusText.Text = $last }
+        if ($last) { Set-Status -Type 'raw' -Value $last }
     }
 }
 
@@ -388,7 +648,7 @@ function Complete-Scan {
         try { Receive-Job -Job $script:Job -ErrorAction SilentlyContinue | Out-Null } catch { }
         try { Remove-Job -Job $script:Job -Force -ErrorAction SilentlyContinue } catch { }
         $script:Job = $null
-        if ($jobState -eq 'Failed') { $StatusText.Text = 'Scan job failed - see Activity tab' }
+        if ($jobState -eq 'Failed') { Set-Status -Type 'failed' }
     }
 
     Read-NewLog
@@ -400,13 +660,13 @@ function Complete-Scan {
         try {
             $s = Get-Content -LiteralPath $summaryPath -Raw | ConvertFrom-Json
             Set-Risk -risk $s.Risk -score ([int]$s.Score)
-            $CountText.Text = ("{0} findings - {1} critical - {2} high - {3} medium - {4}s" -f $s.Total, $s.Critical, $s.High, $s.Medium, $s.Seconds)
+            Set-Count -Type 'summary' -Summary $s
         } catch { }
     } else {
-        $CountText.Text = "$($script:Findings.Count) finding(s)"
+        Set-Count -Type 'plain' -N $script:Findings.Count
         Set-Risk -risk 'Unknown' -score 0
     }
-    if ($Reason) { $StatusText.Text = $Reason }
+    if ($Reason) { Set-Status -Type $Reason }
 }
 
 $ScanBtn.add_Click({
@@ -416,7 +676,7 @@ $ScanBtn.add_Click({
     if ($proc) { $procId = [int]$proc.Pid }
 
     if (-not $instanceDir -and $procId -eq 0) {
-        [System.Windows.MessageBox]::Show('Pick a game directory or a running Minecraft process first.', 'Nothing to scan', 'OK', 'Information') | Out-Null
+        [System.Windows.MessageBox]::Show((Get-T 'dialog_nothing_text'), (Get-T 'dialog_nothing_title'), 'OK', 'Information') | Out-Null
         return
     }
 
@@ -442,19 +702,18 @@ $ScanBtn.add_Click({
     $ActivityBox.Clear()
     $script:LogSeen = 0
     $script:FindSeen = 0
-    $CountText.Text = 'Scanning...'
+    Set-Count -Type 'scanning'
     Set-Risk -risk 'Running' -score 0
-    $RiskText.Text = 'scanning'
 
     $ScanBtn.IsEnabled = $false
     $CancelBtn.IsEnabled = $true
     $BusyBar.Visibility = 'Visible'
-    $StatusText.Text = 'Starting scan...'
+    Set-Status -Type 'starting'
 
     try {
         $script:Job = Start-McScanJob -Root $script:Root -InstanceDir $instanceDir -ProcessId $procId -Options $options -BusPath $script:Bus -IsAdmin $script:IsAdmin
     } catch {
-        $StatusText.Text = "Could not start job: $($_.Exception.Message)"
+        Set-Status -Type 'start_error' -Value $_.Exception.Message
         $ScanBtn.IsEnabled = $true
         $CancelBtn.IsEnabled = $false
         $BusyBar.Visibility = 'Collapsed'
@@ -465,7 +724,7 @@ $ScanBtn.add_Click({
 
 $CancelBtn.add_Click({
     if ($script:Job) { try { Stop-Job -Job $script:Job } catch { } }
-    Complete-Scan -Reason 'Scan cancelled'
+    Complete-Scan -Reason 'cancelled'
 })
 
 # ---------------------------------------------------------------- timer
@@ -475,7 +734,7 @@ $timer.Add_Tick({
     Read-NewLog
     Read-NewFindings
     if ($script:Job -and $script:Job.State -ne 'Running') {
-        Complete-Scan -Reason 'Scan complete'
+        Complete-Scan -Reason 'complete'
     }
 })
 
@@ -483,14 +742,64 @@ $window.Add_Closing({
     if ($script:Job) { try { Stop-Job -Job $script:Job } catch { } }
 })
 
+
+function Apply-Language {
+    if ($LangBox.SelectedIndex -eq 1) { $script:Lang = 'pl' } else { $script:Lang = 'en' }
+    $t = $script:Strings[$script:Lang]
+    $SubtitleText.Text = $t['subtitle']
+    $AuthorText.Text = $t['author']
+    $ExportBtn.Content = $t['export_csv']
+    $OpenFolderBtn.Content = $t['results_folder']
+    $SecTarget.Text = $t['sec_target']
+    $LblLauncher.Text = $t['lbl_launcher']
+    $LblInstance.Text = $t['lbl_instance']
+    $LblGameDir.Text = $t['lbl_gamedir']
+    $LblProcess.Text = $t['lbl_process']
+    $RefreshProc.Content = $t['refresh']
+    $SecChecks.Text = $t['sec_checks']
+    $ChkInstance.Content = $t['chk_instance']
+    $ChkProcess.Content = $t['chk_process']
+    $ChkMemory.Content = $t['chk_memory']
+    $ChkDeep.Content = $t['chk_deep']
+    $ChkHistogram.Content = $t['chk_histogram']
+    $ChkNtfs.Content = $t['chk_ntfs']
+    $ChkFullMft.Content = $t['chk_full_mft']
+    $ChkPrefetch.Content = $t['chk_prefetch']
+    $ChkLoose.Content = $t['chk_loose']
+    $ScanBtn.Content = $t['scan']
+    $CancelBtn.Content = $t['cancel']
+    $FooterNote.Text = $t['footer_note']
+    $RiskTitle.Text = $t['risk_title']
+    $f = $t['filter']
+    $FilterItem0.Content = $f[0]
+    $FilterItem1.Content = $f[1]
+    $FilterItem2.Content = $f[2]
+    $FilterItem3.Content = $f[3]
+    $FilterItem4.Content = $f[4]
+    $TabFindings.Header = $t['tab_findings']
+    $TabActivity.Header = $t['tab_activity']
+    $cols = $t['cols']
+    for ($i = 0; $i -lt 6; $i++) { $FindingsGrid.Columns[$i].Header = $cols[$i] }
+    foreach ($item in $LauncherBox.Items) {
+        if ($item.Id -eq 'custom') { $item.Label = $t['launcher_custom'] }
+    }
+    try { $LauncherBox.Items.Refresh() } catch { }
+    Update-AdminBadge
+    Update-RiskDisplay
+    Update-CountText
+    Update-StatusText
+    Rebuild-Grid
+}
+
 # ---------------------------------------------------------------- start
 try { Update-Instances } catch { }
 try { Update-Processes } catch { }
 
 if ($LauncherBox.Items.Count -gt 0) { $LauncherBox.SelectedIndex = 0 }
 
-$CountText.Text = 'Ready - no scan yet'
-$StatusText.Text = if ($script:IsAdmin) { 'Ready (elevated)' } else { 'Ready (limited - run as administrator for NTFS recovery)' }
+Set-Status -Type 'ready'
+$LangBox.add_SelectionChanged({ Apply-Language })
+Apply-Language
 
 if ($SelfTest) {
     $firstProc = ''
