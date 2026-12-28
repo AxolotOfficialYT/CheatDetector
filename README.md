@@ -2,7 +2,7 @@
 
 By **Frisky** (Discord: `axolot_officialyt`).
 
-Free and open-source software under the [MIT license](LICENSE). Contributions welcome.
+Free for noncommercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE). Contributions welcome.
 
 Local, read-only review tool for Minecraft installations and running game processes.
 Built for checking whether a machine/instance is running injected or mod-based cheats.
@@ -206,4 +206,4 @@ report it privately — see [SECURITY.md](SECURITY.md).
 
 ## License
 
-[MIT](LICENSE) © 2026 Frisk. Not affiliated with Mojang or Microsoft.
+[PolyForm Noncommercial 1.0.0](LICENSE) © 2026 Frisk. Not affiliated with Mojang or Microsoft.
