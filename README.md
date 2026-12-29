@@ -8,7 +8,7 @@
 
 By **Frisky** (Discord: `axolot_officialyt`).
 
-Free for noncommercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE). Contributions welcome.
+Licensed under the [GNU Affero General Public License v3.0](LICENSE). Contributions welcome.
 
 Local, read-only review tool for Minecraft installations and running game processes.
 Built for checking whether a machine/instance is running injected or mod-based cheats.
@@ -213,4 +213,4 @@ report it privately — see [SECURITY.md](SECURITY.md).
 
 ## License
 
-[PolyForm Noncommercial 1.0.0](LICENSE) © 2026 Frisk. Not affiliated with Mojang or Microsoft.
+[GNU Affero General Public License v3.0](LICENSE) © 2026 Frisk. Not affiliated with Mojang or Microsoft.

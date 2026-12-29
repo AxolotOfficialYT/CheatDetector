@@ -47,4 +47,4 @@ the file actually is. False-positive fixes are as valuable as new detections.
 - [ ] PowerShell 5.1 compatible
 - [ ] README / signature docs updated if behavior changed
 
-By contributing you agree your changes are licensed under the project's PolyForm Noncommercial 1.0.0 license.
+By contributing you agree your changes are licensed under the project's GNU Affero General Public License v3.0 (AGPL-3.0-only) license.
